@@ -15,6 +15,7 @@ export default function MyOrders() {
         try {
             // Asumsi endpoint /transactions/my-orders sudah dibuat di backend
             const res = await getAPI('/transactions/my-orders', localStorage.getItem('token'));
+            console.log('Orders data:', JSON.stringify(res.data?.[0], null, 2)); // Debug: lihat struktur data
             setOrders(res.data);
         } catch (err) { console.error(err); }
         finally { setLoading(false); }
@@ -42,7 +43,15 @@ export default function MyOrders() {
                         <div className="grid grid-products">
                             {orders.map(order => {
                                 const status = getStatusBadge(order.status);
-                                const proofUrl = order.payment?.payment_proof ? `http://localhost:3000/uploads/${order.payment.payment_proof}` : null;
+                                const buildProofUrl = (proof) => {
+                                    if (!proof) return null;
+                                    if (proof.startsWith('http')) return proof;
+                                    if (proof.startsWith('uploads/')) return `http://localhost:3000/${proof}`;
+                                    return `http://localhost:3000/uploads/${proof}`;
+                                };
+                                const proofUrl = order.payment?.payment_proof 
+                                    ? buildProofUrl(order.payment.payment_proof) 
+                                    : null;
                                 
                                 return (
                                     <div key={order.id_transaction} className="card">

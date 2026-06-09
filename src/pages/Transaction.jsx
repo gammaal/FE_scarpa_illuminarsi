@@ -8,7 +8,6 @@ export default function Transaction() {
     const productId = params.get('product_id');
     const price = parseInt(params.get('price')) || 0;
     
-    // Parse sizes dari URL
     const sizeParam = params.get('sizes');
     const availableSizes = sizeParam ? sizeParam.split(',').filter(Boolean) : [];
     
@@ -35,7 +34,6 @@ export default function Transaction() {
         e.preventDefault();
         setError('');
         
-        // Validasi size wajib jika ada opsi size
         if (availableSizes.length > 0 && !selectedSize) {
             setError('Silakan pilih size sepatu terlebih dahulu');
             return;
@@ -76,7 +74,6 @@ export default function Transaction() {
                         {error && <div className="alert alert-error">{error}</div>}
 
                         <form onSubmit={handleSubmit}>
-                            {/* Info Produk */}
                             <div className="card mb-3" style={{ background: '#f8fafc', border: 'none', boxShadow: 'none' }}>
                                 <div className="flex gap-3">
                                     <div style={{ flex: 1 }}>
@@ -90,14 +87,12 @@ export default function Transaction() {
                                 </div>
                             </div>
 
-                            {/*  SIZE SELECTOR - TAMPILKAN SIZE TERSEDIA */}
                             {availableSizes.length > 0 ? (
                                 <div className="form-group" style={{ marginBottom: '1.5rem' }}>
                                     <label className="form-label" style={{ fontWeight: 600, marginBottom: '0.75rem', display: 'block' }}>
                                         Pilih Size <span style={{ color: 'red' }}>*</span>
                                     </label>
                                     
-                                    {/* Size Buttons Grid */}
                                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: '0.5rem', marginBottom: '0.75rem' }}>
                                         {availableSizes.map(size => (
                                             <button
@@ -134,7 +129,6 @@ export default function Transaction() {
                                         ))}
                                     </div>
                                     
-                                    {/* Selected Size Info */}
                                     {selectedSize && (
                                         <div style={{ 
                                             background: '#d1fae5', 
@@ -152,7 +146,6 @@ export default function Transaction() {
                                     )}
                                 </div>
                             ) : (
-                                /* Warning jika tidak ada size */
                                 <div style={{ 
                                     background: '#fef3c7', 
                                     border: '1px solid #fcd34d', 
@@ -165,7 +158,6 @@ export default function Transaction() {
                                 </div>
                             )}
 
-                            {/* Quantity */}
                             <div className="form-group">
                                 <label className="form-label">Quantity</label>
                                 <input 
@@ -178,7 +170,6 @@ export default function Transaction() {
                                 />
                             </div>
 
-                            {/* Payment Method */}
                             <div className="form-group">
                                 <label className="form-label">Metode Pembayaran</label>
                                 <select value={method} onChange={e => setMethod(e.target.value)} className="select">
@@ -187,7 +178,15 @@ export default function Transaction() {
                                 </select>
                             </div>
 
-                            {/* Upload Proof */}
+                            <div className="card mb-3" style={{ padding: '1.5rem', background: '#f8fafc', border: '1px solid var(--border)', textAlign: 'center' }}>
+                                <p style={{ margin: '0 0 1rem 0', fontWeight: 600, color: 'var(--text-main)' }}>Scan QR untuk Pembayaran</p>
+                                <img 
+                                    src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=PaymentScarpaIlluminarsi" 
+                                    alt="QR Payment" 
+                                    style={{ width: '200px', height: '200px', margin: '0 auto', display: 'block' }}
+                                />
+                            </div>
+
                             <div className="form-group">
                                 <label className="form-label">Upload Bukti Pembayaran <span style={{ color: 'red' }}>*</span></label>
                                 <input type="file" accept="image/*" onChange={handleFileChange} className="input" required />
@@ -199,7 +198,6 @@ export default function Transaction() {
                                 )}
                             </div>
 
-                            {/* Total */}
                             <div className="card mb-3" style={{ background: 'var(--primary)', color: '#fff', padding: '1.25rem' }}>
                                 <div className="flex flex-between">
                                     <span style={{ fontSize: '1rem' }}>Total Pembayaran</span>
@@ -207,7 +205,6 @@ export default function Transaction() {
                                 </div>
                             </div>
 
-                            {/* Submit Button */}
                             <button 
                                 type="submit" 
                                 disabled={loading || !proof || (availableSizes.length > 0 && !selectedSize)} 

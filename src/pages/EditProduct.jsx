@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { getToken } from '../services/api';
+import { getToken, updateProduct } from '../services/api';
 import Navbar from '../components/Navbar';
 
 export default function EditProduct() {
@@ -16,7 +16,7 @@ export default function EditProduct() {
     const sizeOptions = ['36','37','38','39','40','41','42','43','44','45'];
     
     const [form, setForm] = useState({
-        name: '', price: '', stock: '', desc: '', image: null, existingImage: ''
+        name: '', price: '', stock: '', desc: '', image: null, existingImage: '', id_category: ''
     });
 
     useEffect(() => {
@@ -38,7 +38,8 @@ export default function EditProduct() {
                 stock: p.stock || '',
                 desc: p.description || '',
                 image: null,
-                existingImage: p.image || ''
+                existingImage: p.image || '',
+                id_category: p.id_category || ''
             });
             
             //  Parse sizes dari database (format: "38,39,40" → array)
@@ -91,23 +92,18 @@ export default function EditProduct() {
         data.append('price', form.price);
         data.append('stock', form.stock);
         data.append('description', form.desc);
-        data.append('sizes', selectedSizes.join(',')); //  Kirim sizes sebagai string koma
+        data.append('sizes', selectedSizes.join(','));
+        data.append('id_category', form.id_category);
         if (form.image) data.append('image', form.image);
 
         try {
-            const token = getToken();
-            const res = await fetch(`http://localhost:3000/products/${id}`, {
-                method: 'PUT',
-                headers: { 'Authorization': `Bearer ${token}` },
-                body: data
-            });
-            
-            if (!res.ok) throw new Error((await res.json()).message);
-            
-            alert(' Produk berhasil diupdate!');
+            const res = await updateProduct(id, data);
+            console.log('Update response:', res);
+            alert('Produk berhasil diupdate!');
             navigate('/products');
         } catch (err) {
-            setError(err.message);
+            console.error('Update error:', err);
+            setError(err.message || 'Gagal mengupdate produk');
         } finally {
             setSaving(false);
         }

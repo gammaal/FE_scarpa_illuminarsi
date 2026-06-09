@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { fetchProducts, getUser, getToken } from '../services/api';
+import { fetchProducts, deleteProduct, getUser } from '../services/api';
 import Navbar from '../components/Navbar';
 import ProductCard from '../components/ProductCard';
 
@@ -32,18 +32,13 @@ export default function Products() {
 
     const handleDelete = async (id) => {
         try {
-            const token = getToken();
-            const res = await fetch(`http://localhost:3000/products/${id}`, {
-                method: 'DELETE',
-                headers: { 'Authorization': `Bearer ${token}` }
-            });
-            
-            if (!res.ok) throw new Error('Gagal menghapus produk');
-            
+            const res = await deleteProduct(id);
+            console.log('Delete response:', res);
             alert('Produk berhasil dihapus');
             loadProducts();
         } catch (err) {
-            alert(err.message);
+            console.error('Delete error:', err);
+            alert(`Gagal menghapus produk: ${err.message}`);
         }
     };
 

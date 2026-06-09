@@ -12,9 +12,13 @@ export default function ProductCard({ product, isAdmin, onDelete }) {
         }
     };
 
-    const img = product.image
-        ? `http://localhost:3000/uploads/${product.image}`
-        : 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&q=80';
+    const buildImageUrl = (image) => {
+        if (!image) return 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&q=80';
+        if (image.startsWith('http')) return image; // already full URL
+        if (image.startsWith('uploads/')) return `http://localhost:3000/${image}`;
+        return `http://localhost:3000/uploads/${image}`;
+    };
+    const img = buildImageUrl(product.image);
 
     const stockInfo = stock === 0 ? { t: 'Habis', c: 'stock-out' }
         : stock <= 5 ? { t: `Sisa ${stock}`, c: 'stock-low' }

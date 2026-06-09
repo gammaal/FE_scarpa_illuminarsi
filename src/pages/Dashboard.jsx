@@ -415,7 +415,7 @@ export default function Dashboard() {
                                                                 borderRadius: "8px",
                                                                 padding: "0.5rem 0.75rem",
                                                                 cursor: "pointer",
-                                                                fontSize: "0.85rem"
+                                                                fontSize: "0.85rem",
                                                             }}
                                                         >
                                                             Lihat

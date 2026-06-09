@@ -15,7 +15,7 @@ export default function AddProduct() {
 
     // State Form Sederhana
     const [form, setForm] = useState({
-        name: '', price: '', stock: '', desc: '', image: null
+        name: '', price: '', stock: '', desc: '', image: null, id_category: '1'
     });
 
     const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
@@ -52,7 +52,8 @@ export default function AddProduct() {
         data.append('price', form.price);
         data.append('stock', form.stock);
         data.append('description', form.desc);
-        data.append('sizes', selectedSizes.join(',')); // ✅ Kirim sizes sebagai string koma
+        data.append('sizes', selectedSizes.join(','));
+        data.append('id_category', form.id_category);
         if (form.image) data.append('image', form.image);
 
         try {
